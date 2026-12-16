@@ -1,19 +1,19 @@
 === TTF Reusable Load More ===
 Contributors: thetechforever
-Tags: load more, pagination, infinite scroll, ajax posts, lightbox
+Tags: load more, pagination, lightbox, post grid, shortcode
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.7.0
+Stable tag: 4.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Multi-instance Load More, built-in lightbox, and dynamic post grids for any theme via shortcode, Gutenberg block, or PHP helper.
+Multi-instance Load More button, built-in accessible lightbox, and basic WordPress post grid via shortcode, Gutenberg block, or PHP helper.
 
 == Description ==
 
-TTF Reusable Load More is a multi-instance "Load More" button, accessible image lightbox, and dynamic post grid builder for any WordPress theme.
-Configure unlimited named sections from the WordPress admin, then insert them anywhere using the shortcode, Gutenberg block, Classic Editor button, or the `ttfrlm_load_more()` PHP helper.
+TTF Reusable Load More gives you an easy, multi-instance "Load More" button, a built-in accessible image lightbox, and a basic responsive WordPress post grid builder.
+Configure unlimited named sections from the WordPress admin, then insert them anywhere using the `[ttfrlm_load_more]` shortcode, Gutenberg block, Classic Editor button, or the `ttfrlm_load_more()` PHP helper.
 
 == Installation ==
 
@@ -24,37 +24,48 @@ Configure unlimited named sections from the WordPress admin, then insert them an
 == Features ==
 
 * Unlimited named sections, each with its own target, scope, and CSS classes.
-* Per-section toggles: Enable Load More, Enable Popup (built-in accessible image lightbox), and Render Posts.
-* Selector mode: reveal items already on the page in smooth batches.
-* Posts mode: query and render WordPress posts through the active theme template part, a built-in responsive card layout, or an HTML card template with placeholders (`{permalink}`, `{title}`, `{excerpt}`, `{thumbnail}`, `{thumbnail_url}`, `{date}`, `{author}`).
-* Query filters: manual Post Type / Category / Tag / Author dropdowns or **Auto** archive mode that follows the current category, tag, author, date, search, or custom post type archive.
-* Animation controls: fade, slide, or none, plus optional auto-load on scroll.
+* **Enable Load More**: reveal items in configurable batches with Fade or instant reveal, custom button text, alignment, and theme button CSS classes.
+* **Enable Popup (Lightbox)**: built-in accessible vanilla-JS image lightbox with keyboard navigation and custom image link selector.
+* **Render WordPress posts (basic)**: query WordPress posts with optional category and tag filters, sort order, no-results message, and responsive auto-grid layout rendered with your theme's post template or a built-in card.
 * Insert anywhere via `[ttfrlm_load_more id="..."]` shortcode, Gutenberg **Load More** block, Classic Editor insert dropdown, or `ttfrlm_load_more()` PHP helper.
-* Optional server-side AJAX loading for large archives.
-* Admin tools: section search, cloning, per-section AJAX save, and JSON configuration import/export.
+
+== Pro Add-on ==
+
+Looking for advanced capabilities? **TTF Reusable Load More Pro** is available as a separate add-on plugin at [TheTechForever Plugins](https://thetechforever.com/plugins/reusable-load-more/) and adds:
+
+* Custom Post Types (CPTs), Auto archive context, current-page auto-detection, Author filters, and Exclude current post.
+* Server-side AJAX loading (`Load via AJAX`) for large archives.
+* Inline HTML card templates with placeholders and custom theme template-part rendering.
+* Framework (Bootstrap) grid classes, custom percentage column widths, and card padding/margin controls.
+* Infinite auto-load on scroll, Slide-up animation with custom duration, and Media Library button icons.
+* Admin workflow tools: section search, section cloning, and JSON configuration import/export.
 
 == Usage ==
 
-The section ID / slug is generated automatically from each section's Label. Always pass the slug (not the label) to the shortcode or PHP helper:
+The section ID / slug is generated automatically from each section's Label. Always pass the slug to the shortcode or PHP helper:
 
 Shortcode:
-`[ttfrlm_load_more id="all-blogs"]`
+`[ttfrlm_load_more id="services"]`
 
 PHP helper:
-`<?php if (function_exists('ttfrlm_load_more')) { ttfrlm_load_more('all-blogs'); } ?>`
+`<?php if (function_exists('ttfrlm_load_more')) { ttfrlm_load_more('services'); } ?>`
 
 Re-initialize after external AJAX updates:
 `if (window.TTFRLM) { window.TTFRLM.init(container); }`
 
 == Changelog ==
 
+= 4.0.0 =
+
+* Modularized core plugin into a clean, lightweight Basic release with full WordPress.org extension hooks for the separate Pro add-on (`TTF Reusable Load More Pro`).
+* Retains core Enable Load More (Selector & basic Posts modes), Enable Popup (built-in Lightbox), basic Post Grid rendering, Gutenberg block, Classic Editor button, and shortcode/PHP helper.
+
 = 3.7.0 =
 
 * Initial WordPress.org release as TTF Reusable Load More.
-* Includes Gutenberg block, Classic Editor insert button, section cloning, optional AJAX loading for Posts mode, built-in accessible lightbox, and full `ttfrlm_` prefixing.
 
 == Upgrade Notice ==
 
-= 3.7.0 =
+= 4.0.0 =
 
-Initial WordPress.org release.
+Version 4.0.0 streamlines the free plugin to core Load More, Lightbox, and Basic Post Grid features while moving advanced query, AJAX paging, custom card template, infinite scroll, and import/export features into the separate TTF Reusable Load More Pro add-on.
